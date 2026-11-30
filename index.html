@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Conferencia de guias - Cedro</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f6f6f4; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .aviso { max-width: 420px; margin: 18vh auto 0; padding: 24px; background: #fff; border-radius: 12px; color: #26215C;
+           box-shadow: 0 1px 4px rgba(0,0,0,.08); text-align: center; line-height: 1.5; }
+  .aviso b { display: block; font-size: 18px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<!--
+  Mascara do site da conferencia de guias (Daniel, 30/11/2026: "mascara do site ... cada um tem um link").
+  Link pessoal curto: https://conferencia.cedrosaude.com/#<codigo da pessoa>
+  - O codigo vai depois do '#': o navegador NAO manda essa parte para servidor nenhum (nem para a hospedagem desta
+    pagina), entao ele nao fica em registro de acesso.
+  - Esta pagina so abre o site do Google dentro dela (o Code.gs ja permite: setXFrameOptionsMode ALLOWALL). A barra
+    do navegador continua com o endereco curto. O PIN continua obrigatorio; "Trocar codigo" continua valendo.
+  - Sem codigo: mostra o aviso (nunca abre o site sem chave aqui; o Daniel entra pelo endereco do Google).
+  Trocar a implantacao do Google = trocar SO a linha SITE abaixo.
+-->
+<script>
+  var SITE = 'https://script.google.com/macros/s/AKfycbwiWHG4R9hao6POeLANorawFSgjoGB_kcKkbPKvjjipdZyW9N_ybpC5bKklx_eRZp3I/exec';
+  (function () {
+    var cod = decodeURIComponent((location.hash || '').slice(1)).replace(/[^A-Za-z0-9-]/g, '').slice(0, 64);
+    if (!cod) {
+      document.body.innerHTML = '<div class="aviso"><b>Confer&ecirc;ncia de guias</b>' +
+        'Use o seu link pessoal (o que o Daniel entregou para voc&ecirc;).</div>';
+      return;
+    }
+    var f = document.createElement('iframe');
+    f.src = SITE + '?k=' + encodeURIComponent(cod) + '&m=1';   // m=1: o botao Atualizar do site volta para esta pagina
+    f.title = 'Conferencia de guias';
+    f.setAttribute('allow', 'clipboard-write');
+    document.body.appendChild(f);
+  })();
+  // Trocou so o '#' na barra (ex.: colou outro link na mesma aba): recarrega para abrir com o codigo novo.
+  window.addEventListener('hashchange', function () { location.reload(); });
+</script>
+</body>
+</html>
