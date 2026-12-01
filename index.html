@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Conferencia de guias - Cedro</title>
-<link rel="icon" href="cedro.ico">
+<link rel="icon" href="/cedro.ico">
 <style>
   html, body { margin: 0; height: 100%; background: #f6f6f4; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
@@ -29,7 +29,11 @@
 <script>
   var SITE = 'https://script.google.com/macros/s/AKfycbwiWHG4R9hao6POeLANorawFSgjoGB_kcKkbPKvjjipdZyW9N_ybpC5bKklx_eRZp3I/exec';
   (function () {
-    var cod = decodeURIComponent((location.hash || '').slice(1)).replace(/[^A-Za-z0-9-]/g, '').slice(0, 64);
+    // 01/12 (Daniel): link bonito /arthur-k7p2 (nome + codigo curto). O GitHub entrega esta mesma pagina como 404.html
+  // para qualquer endereco; o link antigo com '#codigo' continua valendo.
+  var cam = decodeURIComponent(location.pathname.replace(/^\/+/, '').split('/')[0] || '');
+  if (/^(index|404)\.html$/i.test(cam)) cam = '';
+  var cod = (cam || decodeURIComponent((location.hash || '').slice(1))).replace(/[^A-Za-z0-9-]/g, '').slice(0, 64);
     if (!cod) {
       document.body.innerHTML = '<div class="aviso"><b>Confer&ecirc;ncia de guias</b>' +
         'Use o seu link pessoal (o que o Daniel entregou para voc&ecirc;).</div>';
